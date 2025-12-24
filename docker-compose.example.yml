@@ -1,0 +1,26 @@
+services:
+  discord-chargen:
+    image: denoland/deno:latest
+    restart: always
+
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      DISCORD_TOKEN: ""
+      DB_URL: ""
+      RENDER_URL: http://chargen-server:8080/api/char/gen
+      RENDER_CONCURRENCY: 3
+      API_URL: https://account.aq.com/CharPage?id=
+      DISCORD_CLIENT_ID: ""
+      LOCAL_ADMIN_ID: ""
+      BOOSTER_GUILD_ID: ""
+      LOCAL_GUILD_ID: ""
+      LOG_CHANNEL_ID: ""
+      DEFAULT_CHANNEL_ID: ""
+
+    command: deno task dev
+
+  # if running from docker-desktop
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
